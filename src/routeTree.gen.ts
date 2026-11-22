@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GrammarRouteImport } from './routes/grammar'
+import { Route as HowExpressionsRouteImport } from './routes/how-expressions'
+import { Route as IntroductionRouteImport } from './routes/introduction'
+import { Route as LessonsRouteImport } from './routes/lessons'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as RevisionRouteImport } from './routes/revision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GrammarRoute = GrammarRouteImport.update({
+  id: '/grammar',
+  path: '/grammar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowExpressionsRoute = HowExpressionsRouteImport.update({
+  id: '/how-expressions',
+  path: '/how-expressions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntroductionRoute = IntroductionRouteImport.update({
+  id: '/introduction',
+  path: '/introduction',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsRoute = LessonsRouteImport.update({
+  id: '/lessons',
+  path: '/lessons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisionRoute = RevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/how-expressions': typeof HowExpressionsRoute
+  '/introduction': typeof IntroductionRoute
+  '/lessons': typeof LessonsRoute
+  '/quiz': typeof QuizRoute
+  '/revision': typeof RevisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/how-expressions': typeof HowExpressionsRoute
+  '/introduction': typeof IntroductionRoute
+  '/lessons': typeof LessonsRoute
+  '/quiz': typeof QuizRoute
+  '/revision': typeof RevisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/grammar': typeof GrammarRoute
+  '/how-expressions': typeof HowExpressionsRoute
+  '/introduction': typeof IntroductionRoute
+  '/lessons': typeof LessonsRoute
+  '/quiz': typeof QuizRoute
+  '/revision': typeof RevisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/grammar'
+    | '/how-expressions'
+    | '/introduction'
+    | '/lessons'
+    | '/quiz'
+    | '/revision'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/grammar'
+    | '/how-expressions'
+    | '/introduction'
+    | '/lessons'
+    | '/quiz'
+    | '/revision'
+  id:
+    | '__root__'
+    | '/'
+    | '/grammar'
+    | '/how-expressions'
+    | '/introduction'
+    | '/lessons'
+    | '/quiz'
+    | '/revision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GrammarRoute: typeof GrammarRoute
+  HowExpressionsRoute: typeof HowExpressionsRoute
+  IntroductionRoute: typeof IntroductionRoute
+  LessonsRoute: typeof LessonsRoute
+  QuizRoute: typeof QuizRoute
+  RevisionRoute: typeof RevisionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grammar': {
+      id: '/grammar'
+      path: '/grammar'
+      fullPath: '/grammar'
+      preLoaderRoute: typeof GrammarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-expressions': {
+      id: '/how-expressions'
+      path: '/how-expressions'
+      fullPath: '/how-expressions'
+      preLoaderRoute: typeof HowExpressionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/introduction': {
+      id: '/introduction'
+      path: '/introduction'
+      fullPath: '/introduction'
+      preLoaderRoute: typeof IntroductionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons': {
+      id: '/lessons'
+      path: '/lessons'
+      fullPath: '/lessons'
+      preLoaderRoute: typeof LessonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revision': {
+      id: '/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof RevisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GrammarRoute: GrammarRoute,
+  HowExpressionsRoute: HowExpressionsRoute,
+  IntroductionRoute: IntroductionRoute,
+  LessonsRoute: LessonsRoute,
+  QuizRoute: QuizRoute,
+  RevisionRoute: RevisionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
