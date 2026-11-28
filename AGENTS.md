@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Course architecture
+- Keep educational content and quiz scoring in browser-safe data modules so lessons and tests share a single source.
+- Use separate content routes with unique social metadata and the shared root navigation so every lesson section is directly accessible.
+- Keep quiz attempts in React state; no account or saved learning history is requested.

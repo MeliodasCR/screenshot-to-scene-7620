@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Card, PageHeader, meta } from "@/components/site/ui";
 import { performanceMessage, quiz, scoreQuiz } from "@/data/quiz";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/quiz")({
@@ -36,8 +37,8 @@ function Quiz() {
             </div>
             <p className="mt-6 text-lg font-semibold">{performanceMessage(r.correct)}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {wrong.length > 0 && <button onClick={() => setReview(!review)} className="rounded-xl border bg-card px-5 py-2.5 font-semibold hover:bg-accent">{review ? "Hide review" : "Review incorrect answers"}</button>}
-              <button onClick={restart} className="rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Restart quiz</button>
+              {wrong.length > 0 && <Button variant="courseOutline" onClick={() => setReview(!review)} className="rounded-xl border bg-card px-5 py-2.5 font-semibold hover:bg-accent">{review ? "Hide review" : "Review incorrect answers"}</Button>}
+              <Button variant="course" onClick={restart} className="rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Restart quiz</Button>
               <Link to="/lessons" className="rounded-xl border bg-card px-5 py-2.5 font-semibold hover:bg-accent">Back to lessons</Link>
             </div>
           </Card>
@@ -46,7 +47,7 @@ function Quiz() {
               {wrong.map(({ q, i, a }) => (
                 <Card key={i} className="animate-rise p-5">
                   <p className="text-xs font-bold text-muted-foreground">Question {i + 1}</p>
-                  <p className="mt-1 text-lg font-semibold">{q.prompt.replace("______", q.options[q.correct]!)}</p>
+                  <p className="mt-1 text-lg font-semibold">{q.prompt.replace("______", (q.options[q.correct] ?? ""))}</p>
                   <p className="mt-2 text-sm"><span className="text-destructive line-through">{a !== null && a !== undefined ? q.options[a] : "—"}</span> → <span className="font-semibold text-success">{q.options[q.correct]}</span></p>
                   <p className="mt-1 text-sm text-muted-foreground">{q.explanation}</p>
                 </Card>
@@ -58,7 +59,8 @@ function Quiz() {
     );
   }
 
-  const q = quiz[idx]!;
+  const q = quiz[idx];
+  if (!q) return null;
   const submitted = answers[idx] !== null;
   const progress = ((idx + (submitted ? 1 : 0)) / quiz.length) * 100;
 
@@ -78,15 +80,15 @@ function Quiz() {
               const isCorrect = submitted && k === q.correct;
               const isWrong = submitted && k === answers[idx] && k !== q.correct;
               return (
-                <button key={o} disabled={submitted} onClick={() => setSelected(k)}
-                  className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left font-semibold transition",
+                <Button variant="answer" aria-pressed={selected === k} data-selected={selected === k} data-result={isCorrect ? "correct" : isWrong ? "incorrect" : "pending"} key={o} disabled={submitted} onClick={() => setSelected(k)}
+                  className={cn("gap-3 min-h-16",
                     !submitted && (selected === k ? "border-primary bg-accent" : "hover:border-primary/40 hover:bg-muted"),
                     isCorrect && "border-success bg-success-soft",
                     isWrong && "border-destructive bg-destructive-soft",
                     submitted && !isCorrect && !isWrong && "opacity-50")}>
                   <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-lg text-sm", isCorrect ? "bg-success text-primary-foreground" : isWrong ? "bg-destructive text-destructive-foreground" : selected === k ? "bg-primary text-primary-foreground" : "bg-muted")}>{letters[k]}</span>
                   {o}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -100,8 +102,8 @@ function Quiz() {
           )}
           <div className="mt-8 flex justify-end">
             {!submitted
-              ? <button disabled={selected === null} onClick={submit} className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-40">Check answer</button>
-              : <button onClick={next} className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground">{idx === quiz.length - 1 ? "See results" : "Next →"}</button>}
+              ? <Button variant="course" disabled={selected === null} onClick={submit} className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-40">Check answer</Button>
+              : <Button variant="course" onClick={next} className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground">{idx === quiz.length - 1 ? "See results" : "Next →"}</Button>}
           </div>
         </Card>
       </section>

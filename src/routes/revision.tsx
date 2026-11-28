@@ -25,7 +25,7 @@ function Revision() {
                   <td className="p-4 font-display text-xl font-semibold text-primary">{l.word}</td>
                   <td className="p-4">{l.uz}</td>
                   <td className="p-4">{usedFor[i]}</td>
-                  <td className="p-4 text-muted-foreground">{l.examples[0]!.q}</td>
+                  <td className="p-4 text-muted-foreground">{l.examples[0]?.q}</td>
                 </tr>
               ))}
             </tbody>

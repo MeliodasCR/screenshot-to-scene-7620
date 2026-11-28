@@ -16,6 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        course: "rounded-xl bg-primary text-primary-foreground hover:bg-primary/90",
+        courseOutline: "rounded-xl border bg-card text-foreground hover:bg-accent",
+        answer: "h-auto whitespace-normal rounded-xl border-2 bg-card p-4 text-left justify-start text-base font-semibold hover:bg-muted data-[selected=true]:border-primary data-[selected=true]:bg-accent data-[result=correct]:border-success data-[result=correct]:bg-success-soft data-[result=incorrect]:border-destructive data-[result=incorrect]:bg-destructive-soft disabled:opacity-100",
+        word: "rounded-full border bg-card px-4 py-2 hover:bg-accent data-[selected=true]:border-primary data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground",
       },
       size: {
         default: "h-9 px-4 py-2",

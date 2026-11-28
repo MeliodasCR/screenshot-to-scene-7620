@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Card, Mistake, NextLink, PageHeader, meta } from "@/components/site/ui";
+import { Mistake, NextLink, PageHeader, meta } from "@/components/site/ui";
 import { lessons } from "@/data/lessons";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/lessons")({
@@ -11,16 +12,17 @@ export const Route = createFileRoute("/lessons")({
 
 function Lessons() {
   const [i, setI] = useState(0);
-  const l = lessons[i]!;
+  const l = lessons[i];
+  if (!l) return null;
   return (
     <div>
       <PageHeader eyebrow="Part 2 · Lessons" title="Eight question words">Choose a word. Each lesson has a meaning, examples, a dialogue and a common mistake.</PageHeader>
       <section className="mx-auto max-w-6xl px-5">
         <div className="flex flex-wrap gap-2">
           {lessons.map((x, j) => (
-            <button key={x.word} onClick={() => setI(j)} className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition", j === i ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent")}>
+            <Button variant="word" aria-pressed={j === i} data-selected={j === i} key={x.word} onClick={() => setI(j)} className={cn("rounded-full border px-4 py-2 text-sm font-semibold transition", j === i ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent")}>
               {j + 1}. {x.word}
-            </button>
+            </Button>
           ))}
         </div>
         <article key={l.word} className="mt-8 animate-rise overflow-hidden rounded-3xl border bg-card shadow-lift">
@@ -66,17 +68,17 @@ function Lessons() {
                 <Mistake {...l.mistake} />
               </div>
               {l.note && (
-                <Card className="border-violet/30 bg-violet-soft p-5 shadow-none">
+                <aside className="border-l-2 border-violet pl-4">
                   <p className="font-bold text-violet">{l.note.title}</p>
                   <p className="mt-1 text-sm">{l.note.body}</p>
-                </Card>
+                </aside>
               )}
             </div>
           </div>
         </article>
         <div className="mt-6 flex justify-between">
-          <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-xl border bg-card px-5 py-2.5 font-semibold disabled:opacity-40">← Previous</button>
-          <button disabled={i === lessons.length - 1} onClick={() => setI(i + 1)} className="rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground disabled:opacity-40">Next word →</button>
+          <Button variant="course" disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-xl border bg-card px-5 py-2.5 font-semibold disabled:opacity-40">← Previous</Button>
+          <Button variant="course" disabled={i === lessons.length - 1} onClick={() => setI(i + 1)} className="rounded-xl bg-primary px-5 py-2.5 font-semibold text-primary-foreground disabled:opacity-40">Next word →</Button>
         </div>
       </section>
       <NextLink to="/how-expressions" label="HOW expressions" />
